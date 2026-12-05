@@ -595,9 +595,12 @@ h2 {
 
 .pricing-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(6, 1fr);
   gap: 1.5rem;
 }
+
+.pricing-grid .price-card { grid-column: span 2; }
+.pricing-grid .price-card.wide { grid-column: span 3; }
 
 .price-card {
   background: var(--bg);
@@ -968,4 +971,64 @@ animation: glow 1.5s infinite;
 @media (max-width: 768px) {
   .remote-inner { grid-template-columns: 1fr; gap: 3rem; }
   .remote-card { padding: 1.8rem; }
+}
+
+/* ── SELECTOR DE EQUIPO ── */
+.equipo-selector {
+  margin-top: 2rem;
+}
+
+.equipo-label {
+  display: block;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.6rem;
+}
+
+.equipo-toggle {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  padding: 0.3rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.equipo-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 1px;
+  padding: 0.6rem 1.2rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s;
+}
+
+.equipo-btn:hover { color: var(--text); }
+
+.equipo-btn.active {
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 700;
+}
+
+/* ── PRECIOS RESPONSIVE ── */
+@media (max-width: 1000px) {
+  .pricing-grid { grid-template-columns: repeat(2, 1fr); }
+  .pricing-grid .price-card,
+  .pricing-grid .price-card.wide { grid-column: span 1; }
+  .pricing-grid .price-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
+@media (max-width: 640px) {
+  .pricing-grid { grid-template-columns: 1fr; }
+  .pricing-grid .price-card:last-child:nth-child(odd) { grid-column: auto; }
 }

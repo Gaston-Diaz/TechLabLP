@@ -225,7 +225,7 @@
         <div class="t-dot"></div>
         <div class="t-dot"></div>
         <div class="t-dot"></div>
-        <span class="terminal-title">techlablp_diagnostico.sh</span>
+        <span class="terminal-title">techfix_diagnostico.sh</span>
       </div>
       <div class="terminal-body">
         <span class="t-line"><span class="t-prompt">$</span> <span class="t-cmd">./diagnostico --full</span></span>
@@ -321,13 +321,21 @@
   </div>
 </section>
 
-
 <!-- PRICING -->
 <section class="pricing" id="precios">
   <div class="pricing-header">
     <div class="section-label">// 04 — Precios</div>
     <h2>PRECIOS CLAROS, SIN SORPRESAS</h2>
     <p>Presupuesto sin cargo. Pagás solo si aceptás. Todos los precios en pesos argentinos.</p>
+
+    <div class="equipo-selector">
+      <span class="equipo-label">// Tu equipo</span>
+      <div class="equipo-toggle" role="group" aria-label="Tipo de equipo">
+        <button type="button" class="equipo-btn active" data-equipo="pc" aria-pressed="true">🖥️ PC de escritorio</button>
+        <button type="button" class="equipo-btn" data-equipo="notebook" aria-pressed="false">💻 Notebook</button>
+      </div>
+      <p>* Precio variable si solicita limpieza y cambio de pasta térmica en notebooks.</p>
+    </div>
   </div>
 
   <div class="pricing-grid">
@@ -336,7 +344,7 @@
       <div class="price-amount">$30.000</div>
       <div class="price-unit"></div>
       <ul class="price-features">
-        <li>Sesión remota con RustDesk</li>
+        <li>Sesión remota con RustDesk (1 h)</li>
         <li>Diagnóstico de software</li>
         <li>Instalación de programas</li>
         <li>Optimización del sistema</li>
@@ -345,20 +353,32 @@
     </div>
 
     <div class="price-card featured">
-      <div class="price-name">PC</div>
-      <div class="price-amount">$45.000</div>
-      <div class="price-unit">*Precio desde</div>
+      <div class="price-name">Mantenimiento</div>
+      <div class="price-amount" id="precio-mantenimiento" data-pc="$40.000" data-notebook="$50.000">$40.000</div>
+      <div class="price-unit">Precio · <span id="equipo-label">PC de escritorio</span></div>
       <ul class="price-features">
-        <li>Limpieza interna </li>
+        <li>Limpieza interna</li>
         <li>Cambio de pasta térmica</li>
-        <li>Reinstalación del SO</li>
-        <li>Instalación de programas esenciales</li>
         <li>Optimización del sistema</li>
+        <li>Instalación de programas</li>
       </ul>
       <a href="#contacto" class="btn-primary" style="display:block;text-align:center;text-decoration:none;">Pedir Turno →</a>
     </div>
 
     <div class="price-card">
+      <div class="price-name">Reinstalación</div>
+      <div class="price-amount">$60.000</div>
+      <div class="price-unit">Precio · PC y notebook</div>
+      <ul class="price-features">
+        <li>Backup de archivos</li>
+        <li>Formateo e instalación del SO</li>
+        <li>Drivers y programas esenciales</li>
+        <li>Cambio de disco (El disco se cotiza por separado)</li>
+      </ul>
+      <a href="#contacto" class="btn-ghost" style="display:block;text-align:center;text-decoration:none;">Consultar →</a>
+    </div>
+
+    <div class="price-card wide">
       <div class="price-name">Consolas</div>
       <div class="price-amount">A consultar</div>
       <div class="price-unit">Presupuesto sin cargo</div>
@@ -371,7 +391,7 @@
       <a href="#contacto" class="btn-ghost" style="display:block;text-align:center;text-decoration:none;">Consultar →</a>
     </div>
 
-    <div class="price-card">
+    <div class="price-card wide">
       <div class="price-name">Armado de PC</div>
       <div class="price-amount">A consultar</div>
       <div class="price-unit">Según los componentes</div>
@@ -495,6 +515,27 @@ document.querySelectorAll('a[href^="#"]').forEach(function (link) {
     history.replaceState(null, '', location.pathname + location.search);
   });
 });
+</script>
+<script>
+// Selector PC / Notebook: cambia el precio del Mantenimiento
+(function () {
+  var precio = document.getElementById('precio-mantenimiento');
+  var etiqueta = document.getElementById('equipo-label');
+  var botones = document.querySelectorAll('.equipo-btn');
+  var nombres = { pc: 'PC de escritorio', notebook: 'Notebook' };
+  botones.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var equipo = btn.getAttribute('data-equipo');
+      botones.forEach(function (b) {
+        var activo = b === btn;
+        b.classList.toggle('active', activo);
+        b.setAttribute('aria-pressed', activo ? 'true' : 'false');
+      });
+      precio.textContent = precio.getAttribute('data-' + equipo);
+      etiqueta.textContent = nombres[equipo];
+    });
+  });
+})();
 </script>
 </body>
 </html>
