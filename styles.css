@@ -1032,3 +1032,57 @@ animation: glow 1.5s infinite;
   .pricing-grid { grid-template-columns: 1fr; }
   .pricing-grid .price-card:last-child:nth-child(odd) { grid-column: auto; }
 }
+
+/* ── COMBO (tarjeta Reinstalación) ── */
+.price-panel {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.price-panel[hidden] { display: none; }
+
+.price-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.8rem;
+  min-height: 2.1rem;
+  margin-bottom: 1rem;
+}
+
+.price-head .price-name { margin-bottom: 0; }
+
+.combo-btn {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent3);
+  background: rgba(255,45,120,0.08);
+  border: 1px solid var(--accent3);
+  padding: 0.4rem 0.8rem;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.combo-btn:hover {
+  background: var(--accent3);
+  color: #fff;
+}
+
+.price-card.combo-activo,
+.price-card.combo-activo:hover { border-color: var(--accent3); }
+
+.price-features li.price-subtitle {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding-top: 1rem;
+}
+
+.price-features li.price-subtitle::before { content: none; }

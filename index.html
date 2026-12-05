@@ -334,7 +334,7 @@
         <button type="button" class="equipo-btn active" data-equipo="pc" aria-pressed="true">🖥️ PC de escritorio</button>
         <button type="button" class="equipo-btn" data-equipo="notebook" aria-pressed="false">💻 Notebook</button>
       </div>
-      <p>* Precio variable si solicita limpieza y cambio de pasta térmica en notebooks.</p>
+      <p>*El precio varía solo si solicita limpieza y cambio de pasta térmica en Notebooks</p>
     </div>
   </div>
 
@@ -344,7 +344,7 @@
       <div class="price-amount">$30.000</div>
       <div class="price-unit"></div>
       <ul class="price-features">
-        <li>Sesión remota con RustDesk (1 h)</li>
+        <li>Sesión remota con RustDesk</li>
         <li>Diagnóstico de software</li>
         <li>Instalación de programas</li>
         <li>Optimización del sistema</li>
@@ -365,17 +365,45 @@
       <a href="#contacto" class="btn-primary" style="display:block;text-align:center;text-decoration:none;">Pedir Turno →</a>
     </div>
 
-    <div class="price-card">
-      <div class="price-name">Reinstalación</div>
-      <div class="price-amount">$60.000</div>
-      <div class="price-unit">Precio · PC y notebook</div>
-      <ul class="price-features">
-        <li>Backup de archivos</li>
-        <li>Formateo e instalación del SO</li>
-        <li>Drivers y programas esenciales</li>
-        <li>Cambio de disco (El disco se cotiza por separado)</li>
-      </ul>
-      <a href="#contacto" class="btn-ghost" style="display:block;text-align:center;text-decoration:none;">Consultar →</a>
+    <div class="price-card" id="card-reinstalacion">
+
+      <!-- Vista normal: Reinstalación -->
+      <div class="price-panel" id="panel-reinstalacion">
+        <div class="price-head">
+          <div class="price-name">Reinstalación</div>
+          <button type="button" class="combo-btn" data-combo="on">Ver Combo</button>
+        </div>
+        <div class="price-amount">$60.000</div>
+        <div class="price-unit">Precio · PC y notebook</div>
+        <ul class="price-features">
+          <li>Backup de archivos</li>
+          <li>Formateo e instalación del SO</li>
+          <li>Drivers y programas esenciales</li>
+          <li>Cambio de disco(El disco se cotiza por separado)</li>
+        </ul>
+        <a href="#contacto" class="btn-ghost" style="display:block;text-align:center;text-decoration:none;">Consultar →</a>
+      </div>
+
+      <!-- Vista combo: Mantenimiento + Reinstalación -->
+      <div class="price-panel" id="panel-combo" hidden>
+        <div class="price-head">
+          <div class="price-name">Combo</div>
+          <button type="button" class="combo-btn" data-combo="off">← Solo reinstalación</button>
+        </div>
+        <div class="price-amount">$85.000</div>
+        <div class="price-unit">Precio · Mantenimiento + Reinstalación</div>
+        <ul class="price-features">
+          <li class="price-subtitle">Mantenimiento</li>
+          <li>Incluye todo el apartado de Mantenimiento</li>
+          <li class="price-subtitle">Reinstalación</li>
+          <li>Backup de archivos</li>
+          <li>Formateo e instalación del SO</li>
+          <li>Drivers y programas esenciales</li>
+          <li>Cambio de disco(El disco se cotiza por separado)</li>
+        </ul>
+        <a href="#contacto" class="btn-primary" style="display:block;text-align:center;text-decoration:none;">Pedir Combo →</a>
+      </div>
+
     </div>
 
     <div class="price-card wide">
@@ -454,6 +482,7 @@
       <option>Armado de PC</option>
       <option>Limpieza de consola</option>
       <option>Soporte remoto (RustDesk)</option>
+      <option>Combo (Mantenimiento + Reinstalación)</option>
       <option>Otro / Consulta general</option>
     </select>
   </div>
@@ -533,6 +562,22 @@ document.querySelectorAll('a[href^="#"]').forEach(function (link) {
       });
       precio.textContent = precio.getAttribute('data-' + equipo);
       etiqueta.textContent = nombres[equipo];
+    });
+  });
+})();
+</script>
+<script>
+// Botón Combo: alterna la tarjeta Reinstalación <-> Combo
+(function () {
+  var card = document.getElementById('card-reinstalacion');
+  var normal = document.getElementById('panel-reinstalacion');
+  var combo = document.getElementById('panel-combo');
+  card.querySelectorAll('.combo-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var activar = btn.getAttribute('data-combo') === 'on';
+      normal.hidden = activar;
+      combo.hidden = !activar;
+      card.classList.toggle('combo-activo', activar);
     });
   });
 })();
