@@ -606,6 +606,8 @@ h2 {
   padding: 2.5rem;
   position: relative;
   transition: border-color 0.3s;
+  display: flex;
+  flex-direction: column;
 }
 
 .price-card.featured {
@@ -653,6 +655,7 @@ h2 {
 .price-features {
   list-style: none;
   margin-bottom: 2rem;
+  flex-grow: 1;
 }
 
 .price-features li {
