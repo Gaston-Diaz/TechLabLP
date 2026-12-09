@@ -329,14 +329,6 @@
     <h2>PRECIOS CLAROS, SIN SORPRESAS</h2>
     <p>Presupuesto sin cargo. Pagás solo si aceptás. Todos los precios en pesos argentinos.</p>
 
-    <div class="equipo-selector">
-      <span class="equipo-label">// Tu equipo</span>
-      <div class="equipo-toggle" role="group" aria-label="Tipo de equipo">
-        <button type="button" class="equipo-btn active" data-equipo="pc" aria-pressed="true">🖥️ PC de escritorio</button>
-        <button type="button" class="equipo-btn" data-equipo="notebook" aria-pressed="false">💻 Notebook</button>
-      </div>
-      <p>*El precio varía solo si solicita limpieza y cambio de pasta térmica en Notebooks</p>
-    </div>
   </div>
 
   <div class="pricing-grid">
@@ -354,7 +346,10 @@
     </div>
 
     <div class="price-card featured">
-      <div class="price-name">Mantenimiento</div>
+      <div class="price-head">
+        <div class="price-name">Mantenimiento</div>
+        <button type="button" class="combo-btn" id="equipo-mantenimiento" data-equipo="pc" aria-pressed="false">Ver precio Notebook</button>
+      </div>
       <div class="price-amount" id="precio-mantenimiento" data-pc="$35.000" data-notebook="$45.000">$35.000</div>
       <div class="price-unit">Precio · <span id="equipo-label">PC de escritorio</span></div>
       <ul class="price-features">
@@ -540,23 +535,19 @@ document.querySelectorAll('a[href^="#"]').forEach(function (link) {
 });
 </script>
 <script>
-// Selector PC / Notebook: cambia el precio del Mantenimiento
+// Botón de Mantenimiento: alterna el precio de PC / Notebook
 (function () {
   var precio = document.getElementById('precio-mantenimiento');
   var etiqueta = document.getElementById('equipo-label');
-  var botones = document.querySelectorAll('.equipo-btn');
-  var nombres = { pc: 'PC de escritorio', notebook: 'Notebook' };
-  botones.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var equipo = btn.getAttribute('data-equipo');
-      botones.forEach(function (b) {
-        var activo = b === btn;
-        b.classList.toggle('active', activo);
-        b.setAttribute('aria-pressed', activo ? 'true' : 'false');
-      });
-      precio.textContent = precio.getAttribute('data-' + equipo);
-      etiqueta.textContent = nombres[equipo];
-    });
+  var boton = document.getElementById('equipo-mantenimiento');
+  boton.addEventListener('click', function () {
+    var equipo = boton.getAttribute('data-equipo') === 'pc' ? 'notebook' : 'pc';
+    var esNotebook = equipo === 'notebook';
+    precio.textContent = precio.getAttribute('data-' + equipo);
+    etiqueta.textContent = esNotebook ? 'Notebook' : 'PC de escritorio';
+    boton.setAttribute('data-equipo', equipo);
+    boton.setAttribute('aria-pressed', esNotebook ? 'true' : 'false');
+    boton.textContent = esNotebook ? 'Ver precio PC' : 'Ver precio Notebook';
   });
 })();
 </script>
